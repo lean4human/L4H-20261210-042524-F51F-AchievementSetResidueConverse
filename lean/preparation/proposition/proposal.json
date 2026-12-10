@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $m\\ge 1$ and $n\\ge 2$ be integers and let $k_1\\ge \\cdots\\ge k_m>0$ be integers.",
+      "id": "parameter-domains",
+      "lean_fragment": "  ∀ (m : ℕ) (hm : 0 < m) (k : Fin m → ℕ) (n : ℕ),\n    (∀ i, 0 < k i) → Antitone k → 1 < n → (AchievementResidueTarget.blockSums k).card = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Sigma=\\left\\{\\sum_{i=1}^{m}\\varepsilon_i k_i:\\varepsilon_i\\in\\{0,1\\}\\right\\}.\n$$\nEach index can be selected independently, even when coefficients are equal.",
+      "id": "distinct-indexed-subsums",
+      "lean_fragment": "def AchievementResidueTarget.blockSums {m : ℕ} (k : Fin m → ℕ) : Finset ℕ :=\n  Finset.univ.image (fun b : Fin m → Bool => ∑ i, if b i then k i else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the multigeometric series by $a_{jm+i}=k_i/n^{j+1}$ for integers $j\\ge 0$ and $1\\le i\\le m$.",
+      "id": "multigeometric-terms",
+      "lean_fragment": "noncomputable def AchievementResidueTarget.sourceTerm {m : ℕ} (hm : 0 < m) (k : Fin m → ℕ)\n    (n t : ℕ) : ℝ :=\n  (k ⟨t % m, Nat.mod_lt t hm⟩ : ℝ) / (n : ℝ) ^ (t / m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its achievement set $E$ is the set of sums of subseries, obtained by choosing any subset of term indices.",
+      "id": "infinite-achievement-set",
+      "lean_fragment": "def AchievementResidueTarget.achievement {m : ℕ} (hm : 0 < m) (k : Fin m → ℕ) (n : ℕ) : Set ℝ :=\n  {x | ∃ A : Set ℕ, HasSum (fun t : A => AchievementResidueTarget.sourceTerm hm k n t.val) x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $|\\Sigma|=n$",
+      "id": "block-cardinality",
+      "lean_fragment": "(AchievementResidueTarget.blockSums k).card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n\\nmid k_i$ for each $i$",
+      "id": "coefficient-nondivisibility",
+      "lean_fragment": "(∀ i, ¬ n ∣ k i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $E$ has positive Lebesgue measure.",
+      "id": "positive-lebesgue-measure",
+      "lean_fragment": "0 < volume (AchievementResidueTarget.achievement hm k n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the original block sums cover every residue class modulo $n$?\n$$\n\\{s\\bmod n:s\\in\\Sigma\\}=\\{0,1,\\ldots,n-1\\}.\n$$",
+      "id": "complete-original-residues",
+      "lean_fragment": "(AchievementResidueTarget.blockSums k).image (fun s => s % n) = Finset.range n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6669e853582913b7be6e46ae57f7dd57c3557737",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the universally quantified converse precise using indexed coefficient choices, actual subseries sums, and the remainder image of the original block.",
+      "credit": "Szymon Głąb and Franciszek Prus-Wiśniowski pose Problem 9 in arXiv:2512.17285v1. Głąb and Mateusz Kula pose the same question in arXiv:2508.19454v1, §5.1, Problem 1. The fixed TrureTuring declaration supplies the full refutation.",
+      "motivation": "This problem links a measure property of an infinite achievement set to the arithmetic of the finitely many distinct sums of its coefficient block.",
+      "statement": "Let $m\\ge 1$ and $n\\ge 2$ be integers and let $k_1\\ge \\cdots\\ge k_m>0$ be integers. Form the set of distinct subsums of the indexed block\n$$\n\\Sigma=\\left\\{\\sum_{i=1}^{m}\\varepsilon_i k_i:\\varepsilon_i\\in\\{0,1\\}\\right\\}.\n$$\nEach index can be selected independently, even when coefficients are equal. Define the multigeometric series by $a_{jm+i}=k_i/n^{j+1}$ for integers $j\\ge 0$ and $1\\le i\\le m$. Its achievement set $E$ is the set of sums of subseries, obtained by choosing any subset of term indices.\n\nAssume that $|\\Sigma|=n$, that $n\\nmid k_i$ for each $i$, and that $E$ has positive Lebesgue measure. Must the original block sums cover every residue class modulo $n$?\n$$\n\\{s\\bmod n:s\\in\\Sigma\\}=\\{0,1,\\ldots,n-1\\}.\n$$",
+      "title": "The Achievement-Set Residue Converse (Głąb–Prus-Wiśniowski, Problem 9)"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确保留独立的下标选择、实际子级数求和和全部外层全称量词，并要求原块子和值的余数像覆盖标准代表元。",
+      "credit": "Szymon Głąb 与 Franciszek Prus-Wiśniowski 在 arXiv:2512.17285v1 提出第 9 题。Głąb 与 Mateusz Kula 在 arXiv:2508.19454v1 第 5.1 节第 1 题提出同一问题。完整否证归于已固定提交中的 TrureTuring 声明。",
+      "motivation": "本题把无穷级数子和集的勒贝格测度与有限系数块的子和在模 n 意义下的覆盖性质联系起来。",
+      "statement": "设 $m\\ge 1$、$n\\ge 2$ 为整数，且 $k_1\\ge\\cdots\\ge k_m>0$ 均为整数。定义这一组有下标的系数所能得到的不同子和的集合\n$$\n\\Sigma=\\left\\{\\sum_{i=1}^{m}\\varepsilon_i k_i:\\varepsilon_i\\in\\{0,1\\}\\right\\}.\n$$\n即使系数相同，各下标也可以独立选取。对整数 $j\\ge 0$ 和 $1\\le i\\le m$，令 $a_{jm+i}=k_i/n^{j+1}$，得到多重几何级数。任取项下标的一个子集并将对应项求和，所有这样的和构成子和集 $E$。\n\n假设 $|\\Sigma|=n$，每个 $k_i$ 都满足 $n\\nmid k_i$，且 $E$ 的勒贝格测度为正。用原始系数求出的子和是否必然遍历模 $n$ 的所有剩余类？\n$$\n\\{s\\bmod n:s\\in\\Sigma\\}=\\{0,1,\\ldots,n-1\\}.\n$$",
+      "title": "子和集的剩余类逆命题（Głąb–Prus-Wiśniowski，第 9 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042524-F51F-AchievementSetResidueConverse",
+  "review_scope": {
+    "boundary_cases": "Equal coefficients have separate selection bits. The empty selection supplies zero, the first term block starts at exponent one, and residue representatives stop at n−1.",
+    "correspondence": {
+      "conclusion": "For those universally quantified data, the image of the original block sums under remainder modulo n equals the canonical representatives 0 through n−1.",
+      "correspondence": "The change of index t = jm+i−1 sends the manuscript term to sourceTerm. The finite image and real measure hypotheses carry through to the same residue equality.",
+      "definitions": "The finite image of indexed Boolean selections is Σ. Quotient and remainder recover the term’s block and position. HasSum over subsets realizes the real achievement set.",
+      "hypotheses": "The block is nonempty, positive and weakly decreasing, and the integer base is at least two. The block subsum set has exactly n elements. Every coefficient is nondivisible by n and the achievement set has positive Lebesgue measure.",
+      "reviewer": "site-review-pS1TTfxWUJRe_34VerqlID9pJlxNubn6vebu6kjqrGk",
+      "scope": "This is the full original unnormalized question in the frozen README. The survey treats the prime-cardinality case separately. The fixed upstream declaration settles the universal implication by refutation.",
+      "source_statement": "The primary source is §2, Problem 9 on p. 6 of arXiv:2512.17285v1. Its definitions are on pp. 1, 4 and 6."
+    },
+    "dependencies": "The statement uses Mathlib finite sums and images, real HasSum over sets of natural indices, real volume, natural divisibility and remainder. The verified textual alignment uses the frozen README and Target.",
+    "domains": "The block length and base are positive integers with n ≥ 2, coefficients are positive naturals indexed by Fin m, and the achievement set lies in ℝ.",
+    "nonvacuity": "The registered witness (9, 3, 3) at base six satisfies the hypotheses, including positive Lebesgue measure of its real subseries set [0,3].",
+    "preparer": "site-publication-6669e853582913b7be6e46ae57f7dd57c3557737",
+    "reviewer": "site-review-pS1TTfxWUJRe_34VerqlID9pJlxNubn6vebu6kjqrGk",
+    "source_sha256": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255",
+    "target_digest": "c26a2d1caddc046db4d18d393903e9dff9f250879094e2fb59729fa15ac876af"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Szymon Głąb",
+      "Franciszek Prus-Wiśniowski"
+    ],
+    "locator": "§2, Problem 9, p. 6 (PDF p. 6), including the preceding definition of Σ. §2, p. 4 (PDF p. 4), formal definition of a multigeometric sequence and its first block. §1, p. 1, definition of the achievement set.",
+    "path": "README.md",
+    "prior_credit": "Głąb and Kula state the same question in arXiv:2508.19454v1. TrureTuring refutes the full implication at the fixed revision using the block (9, 3, 3) at base 6.",
+    "revision": "6669e853582913b7be6e46ae57f7dd57c3557737",
+    "sha256": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255"
+  },
+  "source_digest": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255",
+  "sources": {
+    "README.md": {
+      "sha256": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set MeasureTheory\nopen scoped BigOperators\n\ndef AchievementResidueTarget.blockSums {m : ℕ} (k : Fin m → ℕ) : Finset ℕ :=\n  Finset.univ.image (fun b : Fin m → Bool => ∑ i, if b i then k i else 0)\n\nnoncomputable def AchievementResidueTarget.sourceTerm {m : ℕ} (hm : 0 < m) (k : Fin m → ℕ)\n    (n t : ℕ) : ℝ :=\n  (k ⟨t % m, Nat.mod_lt t hm⟩ : ℝ) / (n : ℝ) ^ (t / m + 1)\n\ndef AchievementResidueTarget.achievement {m : ℕ} (hm : 0 < m) (k : Fin m → ℕ) (n : ℕ) : Set ℝ :=\n  {x | ∃ A : Set ℕ, HasSum (fun t : A => AchievementResidueTarget.sourceTerm hm k n t.val) x}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (hm : 0 < m) (k : Fin m → ℕ) (n : ℕ),\n    (∀ i, 0 < k i) → Antitone k → 1 < n → (AchievementResidueTarget.blockSums k).card = n →\n    (∀ i, ¬ n ∣ k i) → 0 < volume (AchievementResidueTarget.achievement hm k n) →\n    (AchievementResidueTarget.blockSums k).image (fun s => s % n) = Finset.range n\n",
+    "state": "preparing",
+    "target_digest": "c26a2d1caddc046db4d18d393903e9dff9f250879094e2fb59729fa15ac876af"
+  },
+  "target_id": "proposition"
+}
