@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domains exclude m = 0 and n ≤ 1. Repeated positive coefficients are permitted and retained at their separate indices.",
+      "clause": "parameter-domains",
+      "conclusion": "For each admissible choice, these parameter conditions precede the implication to full coverage of residues modulo that same n.",
+      "definitions": "Fin m → ℕ supplies exactly m natural entries. Antitone k imposes the order on the indexed entries, and 1 < n expresses that the reciprocal ratio lies strictly between zero and one.",
+      "dependencies": "The coefficient domain uses natural numbers and the order on Fin m. The sequence definition later uses the image of n as a positive real denominator.",
+      "hypotheses": "The binder hm enforces a nonempty block, the pointwise inequality enforces strict positivity, and Antitone k allows weakly decreasing coefficients.",
+      "nonvacuity": "The fixed declaration uses m = 3, n = 6 and k = (9, 3, 3), a block that satisfies the stated index bounds, order and positivity.",
+      "quantifiers": "The target universally binds the block length m, an inhabitant of 0 < m, the indexed coefficients k, and the base n. This ranges over every block and base admitted by the source.",
+      "scope_and_credit": "The parameter conventions come from the survey’s formal definition in §2, p. 4, and Problem 9 on p. 6. These are the domains used for the authors’ unnormalized question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-false selection contributes 0. Equal coefficient values remain separately selectable, while distinct assignments may contribute the same sum value.",
+      "clause": "distinct-indexed-subsums",
+      "conclusion": "The resulting finite set is the original one-block Σ. The same set feeds both the cardinality premise and the image of remainders in the conclusion.",
+      "definitions": "Each Boolean assignment produces the finite sum of its selected natural entries. Finset.image then retains each distinct resulting value once.",
+      "dependencies": "The construction uses the finite type Fin m → Bool, a finite sum over Fin m, and Finset.image with decidable equality on natural sums.",
+      "hypotheses": "The construction accepts the indexed coefficients chosen in the universal statement and is used under their positivity and weak order conditions.",
+      "nonvacuity": "The repeated threes in the fixed witness occupy two positions and can be selected individually or together. Their equal singleton sums contribute one set value.",
+      "quantifiers": "Finset.univ ranges over every full assignment of Boolean bits to Fin m, so each coefficient position has an independent binary choice.",
+      "scope_and_credit": "The displayed definition is the one immediately preceding Theorem 8 on p. 6 and supplies the finite set reused in Problem 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For 0 ≤ t < m the denominator exponent is one, and t = m starts the next block at exponent two. The last coefficient uses position m−1 in Lean.",
+      "clause": "multigeometric-terms",
+      "conclusion": "These terms generate the infinite series in the measure assumption, with exactly the coefficient ordering and first-block scaling of the survey.",
+      "definitions": "The term takes coefficient k at t % m and divides its real value by the real base raised to t / m + 1, matching the source’s one-based block exponent.",
+      "dependencies": "Natural quotient and remainder identify the indices, and the explicit casts of k and n give real division and natural powers on the real base.",
+      "hypotheses": "The condition m > 0 supplies the proof that t % m < m. The base bound n > 1 ensures a positive denominator and a reciprocal strictly below one.",
+      "nonvacuity": "Each admissible positive integer tuple supplies a positive first block and infinitely many terms. The same index convention appears in the fixed theorem.",
+      "quantifiers": "For every natural index t, Euclidean division by m gives a block number and a position. The paper’s j ≥ 0 and 1 ≤ i ≤ m are recovered by t = jm+i−1.",
+      "scope_and_credit": "This is the formal multigeometric sequence from §2, p. 4 with ratio 1/n. The printed first-block convention is retained.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes 0, and both finite and infinite indexed selections are included. Repeated term values preserve their individual indices.",
+      "clause": "infinite-achievement-set",
+      "conclusion": "This subset of ℝ is the achievement set in the positive-measure premise. Its elements are real subseries sums over the multigeometric terms.",
+      "definitions": "HasSum on the subtype of selected indices records the actual real subseries sum, using the original index value t.val to recover each term.",
+      "dependencies": "The set definition uses existential quantification over Set ℕ and HasSum on its subtype. It uses the exponent-one sourceTerm definition directly.",
+      "hypotheses": "Positive coefficients with a finite block and ratio 1/n in (0,1) give an absolutely convergent series, so the survey’s subseries interpretation applies.",
+      "nonvacuity": "The fixed witness supplies a realized interval for these actual subseries, confirming that the positive-measure premise can apply to this definition.",
+      "quantifiers": "For each real x, membership in E asks for the existence of a subset A of the entire natural index set such that the terms on A sum to x.",
+      "scope_and_credit": "The survey defines subsums of a real series in §1, p. 1 and names this special achievement set in §2, p. 4. Both definitions apply to Problem 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If distinct Boolean selections produce equal sums, their shared value contributes one to the cardinality. The zero subsum also contributes one.",
+      "clause": "block-cardinality",
+      "conclusion": "The same n determines both the modulus in the remainder map and the size of the canonical residue set in the conclusion.",
+      "definitions": "Finset.card counts the distinct values computed by Finset.image. Each distinct value corresponds to one entry in the sorted enumeration of Σ in the paper.",
+      "dependencies": "The count uses the finite image of the Boolean block selections. A separate sorted enumeration is unnecessary because the modulus is applied to all values.",
+      "hypotheses": "The number of different natural subsums of the original indexed coefficients is exactly n, as required on p. 6.",
+      "nonvacuity": "The fixed counterexample meets the exact-cardinality hypothesis, with the declaration instantiating the cardinality equality at n = 6.",
+      "quantifiers": "For each block and base in the universal target, the cardinality condition is an exact equality to that same base n.",
+      "scope_and_credit": "The cardinality requirement comes directly from Głąb and Prus-Wiśniowski’s Problem 9 and includes composite as well as prime cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated coefficient values satisfy the condition at each position individually. The rule concerns the coefficients themselves, and a block subsum can still be divisible by n.",
+      "clause": "coefficient-nondivisibility",
+      "conclusion": "This is a premise of the residue-coverage implication and the modulus in that conclusion is the same n used to test the coefficients.",
+      "definitions": "Natural-number divisibility n ∣ k i expresses that k i is a multiple of the integer base. The outer negation on that relation expresses the source’s nondivisibility.",
+      "dependencies": "The relation uses natural divisibility on the same entries that are summed in blockSums, with universal quantification over their finite domain.",
+      "hypotheses": "Every original coefficient is required to be nondivisible by n. The source phrase “none of” is represented by pointwise negation under the universal quantifier.",
+      "nonvacuity": "The fixed base-six example uses nine and three, both nondivisible by six, so the declared refutation lies within the allowed parameter range.",
+      "quantifiers": "The universal quantifier over i tests every position of Fin m, within every universally chosen block and base.",
+      "scope_and_credit": "The discussion before Problem 9 motivates this restriction with a divisible-coefficient example. The conjecture then states it for every original coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality excludes measure zero. The premise applies to any positive-measure achievement set regardless of its topology.",
+      "clause": "positive-lebesgue-measure",
+      "conclusion": "Positive measure is an antecedent for full residue coverage after the cardinality and per-coefficient nondivisibility assumptions.",
+      "definitions": "The Set ℝ argument to volume gives real-line Lebesgue measure. The inequality 0 < volume is strict positivity, as in the source.",
+      "dependencies": "This clause uses the real volume instance from MeasureTheory and the Set ℝ defined by indexed HasSum. The proof’s specific interval is witness evidence.",
+      "hypotheses": "The target assumes that the actual set of sums of subseries has positive Lebesgue measure, retaining the paper’s measure hypothesis.",
+      "nonvacuity": "The fixed theorem uses the achievement interval [0,3] for the registered witness and invokes Real.volume_Icc to establish positive measure.",
+      "quantifiers": "For every parameter tuple, the positivity test is applied to the single real achievement set defined from those same terms and index selections.",
+      "scope_and_credit": "Positive Lebesgue measure is the condition in Problem 9. Theorem 8 nearby begins from residue coverage and reaches topological conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The canonical residue zero comes from the empty selection. The largest representative is n−1, and an absent representative makes the proposed equality false.",
+      "clause": "complete-original-residues",
+      "conclusion": "The equality expresses complete coverage of the canonical residues. The target is the universal positive-measure-to-coverage assertion posed by Problem 9.",
+      "definitions": "Finset.image applies natural remainder modulo n to each original block sum. Finset.range n is precisely the set of integers from zero to n−1.",
+      "dependencies": "The target depends on blockSums, natural remainder and Finset.range. The existing fixed result proves the negation of this exact universal implication.",
+      "hypotheses": "This conclusion follows after nonempty positive weakly ordered data, n > 1, cardinality n, individual nondivisibility and positive Lebesgue measure.",
+      "nonvacuity": "The full universal equality is contradicted by the fixed theorem at base six. The final Lean result identifies residue 1 as absent from the witness image.",
+      "quantifiers": "For each universally bound tuple satisfying all earlier conditions, the result ranges over the remainders of all s in its finite subsum set.",
+      "scope_and_credit": "The survey’s Problem 9 concerns original coefficients. Its prime-cardinality remark credits [20] for a special case. Głąb and Kula also pose the general question, and the fixed TrureTuring declaration supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bb2c2908b1267bc0164734e4bd7ee73fc82ac222849038315de14cef4a0e6e10",
+  "repository": "lean4human/L4H-20261210-042524-F51F-AchievementSetResidueConverse",
+  "reviewer_operation": "site-review-pS1TTfxWUJRe_34VerqlID9pJlxNubn6vebu6kjqrGk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses account for the parameter domains, the independent finite subsums, the multigeometric term formula, the real achievement set, exact cardinality, nondivisibility at every coefficient, positive Lebesgue measure and the full remainder equality. The paper’s definitions in §1 and §2 fix the indexing and measure objects. The universal implication retains the direction and scope of Problem 9, and the same-page prime-cardinality remark is recorded separately.",
+  "source_digest": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255",
+  "target_id": "proposition"
+}
