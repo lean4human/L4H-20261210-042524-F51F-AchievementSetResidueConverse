@@ -24,6 +24,30 @@
           "value": "本题询问无穷级数的子和集具有正测度时，一组有限子和是否必然遍历相应模数的所有剩余类。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal coefficients have separate selection bits. The empty selection supplies zero, the first term block starts at exponent one, and residue representatives stop at n−1.",
+        "correspondence": {
+          "conclusion": "For those universally quantified data, the image of the original block sums under remainder modulo n equals the canonical representatives 0 through n−1.",
+          "correspondence": "The change of index t = jm+i−1 sends the manuscript term to sourceTerm. The finite image and real measure hypotheses carry through to the same residue equality.",
+          "definitions": "The finite image of indexed Boolean selections is Σ. Quotient and remainder recover the term’s block and position. HasSum over subsets realizes the real achievement set.",
+          "hypotheses": "The block is nonempty, positive and weakly decreasing, and the integer base is at least two. The block subsum set has exactly n elements. Every coefficient is nondivisible by n and the achievement set has positive Lebesgue measure.",
+          "reviewer": "site-review-pS1TTfxWUJRe_34VerqlID9pJlxNubn6vebu6kjqrGk",
+          "scope": "This is the full original unnormalized question in the frozen README. The survey treats the prime-cardinality case separately. The fixed upstream declaration settles the universal implication by refutation.",
+          "source_statement": "The primary source is §2, Problem 9 on p. 6 of arXiv:2512.17285v1. Its definitions are on pp. 1, 4 and 6."
+        },
+        "dependencies": "The statement uses Mathlib finite sums and images, real HasSum over sets of natural indices, real volume, natural divisibility and remainder. The verified textual alignment uses the frozen README and Target.",
+        "domains": "The block length and base are positive integers with n ≥ 2, coefficients are positive naturals indexed by Fin m, and the achievement set lies in ℝ.",
+        "evidence": {
+          "audit_sha256": "2cb67de7aa8f4d84e58c11e6bfcb6bf4d31ad1509d297f03afff7f0014968ea5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bb2c2908b1267bc0164734e4bd7ee73fc82ac222849038315de14cef4a0e6e10"
+        },
+        "nonvacuity": "The registered witness (9, 3, 3) at base six satisfies the hypotheses, including positive Lebesgue measure of its real subseries set [0,3].",
+        "preparer": "site-publication-6669e853582913b7be6e46ae57f7dd57c3557737",
+        "reviewer": "site-review-pS1TTfxWUJRe_34VerqlID9pJlxNubn6vebu6kjqrGk",
+        "source_sha256": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255",
+        "target_digest": "c26a2d1caddc046db4d18d393903e9dff9f250879094e2fb59729fa15ac876af"
+      },
       "source": {
         "authors": [
           "Szymon Głąb",
@@ -35,7 +59,7 @@
         "revision": "6669e853582913b7be6e46ae57f7dd57c3557737",
         "sha256": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c26a2d1caddc046db4d18d393903e9dff9f250879094e2fb59729fa15ac876af"
     }
   }
