@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042524-F51F-AchievementSetResidueConverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $m\\ge 1$ and $n\\ge 2$ be integers and let $k_1\\ge \\cdots\\ge k_m>0$ be integers. Form the set of distinct subsums of the indexed block\n$$\n\\Sigma=\\left\\{\\sum_{i=1}^{m}\\varepsilon_i k_i:\\varepsilon_i\\in\\{0,1\\}\\right\\}.\n$$\nEach index can be selected independently, even when coefficients are equal. Define the multigeometric series by $a_{jm+i}=k_i/n^{j+1}$ for integers $j\\ge 0$ and $1\\le i\\le m$. Its achievement set $E$ is the set of sums of subseries, obtained by choosing any subset of term indices.\n\nAssume that $|\\Sigma|=n$, that $n\\nmid k_i$ for each $i$, and that $E$ has positive Lebesgue measure. Must the original block sums cover every residue class modulo $n$?\n$$\n\\{s\\bmod n:s\\in\\Sigma\\}=\\{0,1,\\ldots,n-1\\}.\n$$",
+          "title": "The Achievement-Set Residue Converse (Głąb–Prus-Wiśniowski, Problem 9)",
+          "value": "The question asks whether a measure property of the infinite series forces complete modular coverage by the finite block of subsums."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 1$、$n\\ge 2$ 为整数，且 $k_1\\ge\\cdots\\ge k_m>0$ 均为整数。定义这一组有下标的系数所能得到的不同子和的集合\n$$\n\\Sigma=\\left\\{\\sum_{i=1}^{m}\\varepsilon_i k_i:\\varepsilon_i\\in\\{0,1\\}\\right\\}.\n$$\n即使系数相同，各下标也可以独立选取。对整数 $j\\ge 0$ 和 $1\\le i\\le m$，令 $a_{jm+i}=k_i/n^{j+1}$，得到多重几何级数。任取项下标的一个子集并将对应项求和，所有这样的和构成子和集 $E$。\n\n假设 $|\\Sigma|=n$，每个 $k_i$ 都满足 $n\\nmid k_i$，且 $E$ 的勒贝格测度为正。用原始系数求出的子和是否必然遍历模 $n$ 的所有剩余类？\n$$\n\\{s\\bmod n:s\\in\\Sigma\\}=\\{0,1,\\ldots,n-1\\}.\n$$",
+          "title": "子和集的剩余类逆命题（Głąb–Prus-Wiśniowski，第 9 题）",
+          "value": "本题询问无穷级数的子和集具有正测度时，一组有限子和是否必然遍历相应模数的所有剩余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Szymon Głąb",
+          "Franciszek Prus-Wiśniowski"
+        ],
+        "locator": "§2, Problem 9, p. 6 (PDF p. 6), including the preceding definition of Σ. §2, p. 4 (PDF p. 4), formal definition of a multigeometric sequence and its first block. §1, p. 1, definition of the achievement set.",
+        "path": "README.md",
+        "prior_credit": "Głąb and Kula state the same question in arXiv:2508.19454v1. TrureTuring refutes the full implication at the fixed revision using the block (9, 3, 3) at base 6.",
+        "revision": "6669e853582913b7be6e46ae57f7dd57c3557737",
+        "sha256": "c0def1603b8cb02e29d161cde4c1639a62149a007dbebc6d65467f79c6db7255"
+      },
+      "state": "preparing",
+      "target_digest": "c26a2d1caddc046db4d18d393903e9dff9f250879094e2fb59729fa15ac876af"
+    }
+  }
 }
